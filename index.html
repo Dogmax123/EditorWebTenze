@@ -1,0 +1,259 @@
+<DOCTYPE html!>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testador de Código HTML Moderno</title>
+    <style>
+        /* --- Estilos CSS Revisados para um Design Mais Moderno (Dark Mode) --- */
+        :root {
+            /* Paleta de Cores */
+            --cor-fundo: #21252b;        /* Fundo principal (quase preto) */
+            --cor-painel: #282c34;       /* Fundo dos painéis */
+            --cor-texto-claro: #f8f8f2;  /* Texto principal */
+            --cor-texto-secundario: #a0a0a0; /* Texto secundário/Placeholder */
+            --cor-acento: #4a90e2;       /* Azul tecnológico para o botão */
+            --cor-acento-hover: #357bd1; /* Azul mais escuro no hover */
+            --cor-borda: #3b4250;        /* Borda sutil */
+            --sombra-leve: 0 4px 6px rgba(0, 0, 0, 0.2);
+            --radius: 8px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fonte mais moderna */
+            margin: 0;
+            padding: 0;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto-claro);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        h1 {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--cor-painel);
+            color: var(--cor-acento); /* Cor de destaque no título */
+            margin: 0;
+            font-size: 1.8em;
+            letter-spacing: 1px;
+            box-shadow: var(--sombra-leve);
+        }
+
+        /* Container do Painel de Resultado para o cabeçalho e botão */
+        .output-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            color: var(--cor-texto-secundario);
+            font-size: 1.2em;
+            margin: 0;
+        }
+
+        .container {
+            display: flex;
+            flex-grow: 1;
+            padding: 15px;
+            gap: 15px;
+            overflow: hidden;
+        }
+
+        .editor-panel, .output-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            background-color: var(--cor-painel);
+            border-radius: var(--radius);
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+            min-width: 0;
+        }
+
+        .editor-panel {
+            border-right: none;
+        }
+
+        textarea {
+            flex-grow: 1;
+            width: 100%;
+            min-height: 200px;
+            padding: 15px;
+            box-sizing: border-box;
+            border: 1px solid var(--cor-borda);
+            border-radius: 5px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 15px;
+            resize: none;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto-claro);
+            caret-color: var(--cor-acento);
+        }
+
+        textarea::placeholder {
+            color: var(--cor-texto-secundario);
+            opacity: 0.7;
+        }
+
+        iframe {
+            flex-grow: 1;
+            width: 100%;
+            border: 1px solid var(--cor-borda);
+            border-radius: 5px;
+            background-color: white;
+        }
+
+        /* Estilos para os botões */
+        button {
+            padding: 12px 20px;
+            margin-top: 20px;
+            background-color: var(--cor-acento);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: background-color 0.3s, transform 0.1s, box-shadow 0.3s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            text-transform: uppercase;
+        }
+
+        button:hover {
+            background-color: var(--cor-acento-hover);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5);
+        }
+
+        button:active {
+            transform: translateY(1px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* Botão de Tela Cheia (pequeno, no canto do painel) */
+        #fullscreen-btn {
+            margin-top: 0; /* Remove a margem superior padrão */
+            padding: 8px 12px;
+            background-color: transparent; /* Fundo transparente */
+            color: var(--cor-acento); /* Ícone com cor de destaque */
+            border: 1px solid var(--cor-acento);
+            font-size: 1.2em;
+            box-shadow: none;
+            font-weight: normal;
+            text-transform: none;
+        }
+
+        #fullscreen-btn:hover {
+            background-color: var(--cor-acento);
+            color: var(--cor-texto-claro);
+            box-shadow: var(--sombra-leve);
+        }
+        
+        #fullscreen-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Estilos para o rodapé */
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: var(--cor-painel);
+            color: var(--cor-texto-secundario);
+            font-size: 0.9em;
+            border-top: 1px solid var(--cor-borda);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Testador de Código HTML Simples</h1>
+
+    <div class="container">
+        <div class="editor-panel">
+            <h2>Editor HTML</h2>
+            <textarea id="codigo-html" placeholder="Digite seu código HTML aqui... (sem as tags <html>, <head> ou <body>)"></textarea>
+            <button onclick="executarCodigo()">Executar Código</button>
+        </div>
+
+        <div class="output-panel">
+            <div class="output-header">
+                <h2>Resultado</h2>
+                <button id="fullscreen-btn" onclick="toggleFullscreen()">&#x26F6; Tela Cheia</button>
+            </div>
+            <iframe id="resultado-iframe" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <footer>
+        Desenvolvido com HTML, CSS e JavaScript.
+    </footer>
+
+    <script>
+        // --- JavaScript para Execução do Código ---
+        function executarCodigo() {
+            // 1. Pega o código HTML digitado pelo usuário
+            const codigoHtml = document.getElementById('codigo-html').value;
+
+            // 2. Pega a referência para o iframe
+            const iframe = document.getElementById('resultado-iframe');
+
+            // O conteúdo do iframe é acessado via contentWindow e document
+            const iframeDoc = iframe.contentWindow.document;
+
+            // 3. Abre, escreve e fecha o documento do iframe.
+            // Isso carrega o código digitado no iframe, isolando o código da página principal.
+            iframeDoc.open();
+            // A template string (crase) permite injetar o código facilmente
+            iframeDoc.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>Resultado</title>
+                    <style>
+                        /* Estilo básico para garantir que o resultado apareça bem */
+                        body { margin: 0; padding: 10px; font-family: sans-serif; }
+                    </style>
+                </head>
+                <body>
+                    ${codigoHtml}
+                </body>
+                </html>
+            `);
+            iframeDoc.close();
+        }
+
+        // --- Nova Função JavaScript para Tela Cheia ---
+        function toggleFullscreen() {
+            const iframe = document.getElementById('resultado-iframe');
+            
+            // A API de Tela Cheia é baseada no elemento. Aqui, solicitamos a tela cheia para o iframe.
+            if (iframe.requestFullscreen) {
+                iframe.requestFullscreen();
+            } else if (iframe.mozRequestFullScreen) { /* Firefox */
+                iframe.mozRequestFullScreen();
+            } else if (iframe.webkitRequestFullscreen) { /* Chrome, Safari and Opera */
+                iframe.webkitRequestFullscreen();
+            } else if (iframe.msRequestFullscreen) { /* IE/Edge */
+                iframe.msRequestFullscreen();
+            } else {
+                alert('Seu navegador não suporta a função de tela cheia para iframes.');
+            }
+        }
+
+        // Dica: Adiciona um código inicial e executa-o automaticamente ao carregar
+        document.addEventListener('DOMContentLoaded', () => {
+            const codigoInicial = `
+<h1>Olá Mundo Estilizado!</h1>
+<p style="color: #4a90e2; font-size: 18px;">Clique no botão "Tela Cheia" acima para expandir esta área.</p>
+<button style="background-color: #28a745; color: white; padding: 10px; border: none; border-radius: 5px;" onclick="alert('Funciona!')">Clique-me</button>
+            `;
+            document.getElementById('codigo-html').value = codigoInicial.trim();
+            executarCodigo();
+        });
+    </script>
+
+</body>
+</html>
